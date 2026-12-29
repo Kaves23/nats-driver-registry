@@ -12674,6 +12674,24 @@ app.get('/winternats', (req, res) => {
   res.sendFile(path.join(__dirname, 'index.html'));
 });
 
+// 2027 homepage only. Keep the existing landing page for other hosts.
+app.get(['/', '/index.html'], (req, res, next) => {
+  if (!['rokthenats.co.za', 'www.rokthenats.co.za'].includes((req.hostname || '').toLowerCase())) return next();
+  const query = req.originalUrl.indexOf('?');
+  res.set('Cache-Control', 'no-store');
+  return res.redirect(302, '/journey/' + (query < 0 ? '' : req.originalUrl.slice(query)));
+});
+app.use('/journey', (req, res, next) => {
+  res.set('Content-Security-Policy', "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'");
+  res.set('Permissions-Policy', 'camera=(), microphone=(), geolocation=()');
+  next();
+}, express.static(path.join(__dirname, 'journey'), {
+  setHeaders(res, file) {
+    res.setHeader('Cache-Control', /\.(?:js|css|html)$/.test(file)
+      ? 'no-cache' : 'public, max-age=86400');
+  }
+}));
+
 // Serve static files from the project root (AFTER all API routes)
 // Block server-side source files from being served directly
 app.use((req, res, next) => {

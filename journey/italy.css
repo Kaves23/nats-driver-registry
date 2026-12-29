@@ -1,0 +1,26 @@
+#italy:after,#loading:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#000d1ac9,transparent 63%),linear-gradient(transparent 55%,#020a15ab)}
+#loading:after{background:linear-gradient(#02101ddb,transparent 50%);pointer-events:none}
+#loading{perspective:120vw}
+
+
+
+
+
+
+
+
+#motion,#battle,#battle img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#battle img{object-position:50% 73%;visibility:hidden}
+#battle img:nth-child(3){object-position:50% 83%}
+#battle img:last-child{object-position:50% 64%}
+#map:after{content:"";position:absolute;inset:0;background:linear-gradient(100deg,#011123b0,transparent 64%)}
+article[data-scene="1"]{text-align:center;right:var(--pad)}
+article[data-scene="1"] h1{font-size:min(5vw,8vh)}
+article[data-scene="0"] small:before{background:linear-gradient(to right,#00a567 33%,white 33% 66%,#f33 66%);height:12px}
+article[data-scene="0"] aside:before{content:"";display:inline-block;width:32px;height:12px;margin-right:12px;vertical-align:middle;background:url(sa-flag.svg) center/100% 100% no-repeat}
+@media(max-aspect-ratio:4/5){
+ #italy:after{background:linear-gradient(transparent 32%,#041021eb 88%)}
+
+ article[data-scene="1"] h1{font-size:8vw}#bay{object-position:48% 50%}#map:after{background:linear-gradient(#011123be,transparent 50%)}
+ #loading:after{background:linear-gradient(#020915eb,transparent 63%)}
+}

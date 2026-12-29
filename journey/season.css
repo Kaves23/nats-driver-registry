@@ -1,0 +1,62 @@
+.season{background:radial-gradient(ellipse at 76% 51%,#102e46,#030e1a 72%)}
+#classes{background:linear-gradient(90deg,#030e1a 37%,transparent 94%),url(visor.webp) right 42%/62% auto no-repeat,#030e1a}
+.panel{position:absolute;top:50%;left:5%;width:43%;transform:translateY(-50%);z-index:1}
+.panel h2{font:italic 1000 min(5.2vw,10vh)/.94 "Arial Black",Arial;letter-spacing:-.065em;margin:.28em 0 .46em;text-transform:uppercase}
+.choices button,#opportunities div{display:flex;align-items:center;width:100%;text-align:left;border-top:1px solid #ffffff40;padding:1.75vh 0;color:#c5d2dd;letter-spacing:0;font:italic 900 min(2vw,4vh) Arial;text-transform:uppercase}
+.choices button[aria-pressed=true]{background:linear-gradient(90deg,#ed302737,transparent);box-shadow:inset 4px 0 #ff403d;color:white;padding-left:14px}
+.choices button:hover{color:white}
+.choices span{font:bold min(1.1vw,2.3vh) Consolas,monospace;margin-left:auto;letter-spacing:.025em;color:#b4cbdc}
+#classNote,.panel p{font:500 clamp(13px,1.15vw,18px)/1.35 Arial;margin-top:2vh;min-height:2.8em;color:#d5e3ee}
+.season svg{position:absolute;width:48%;right:2%;height:77%;top:11%}
+#legs path,#arcs path{stroke-dasharray:1}
+#pins circle.active{fill:#ff443c;stroke:white;stroke-width:3;filter:drop-shadow(0 0 10px red)}
+#finish .panel{width:90%}
+#actions{display:flex;flex-wrap:wrap;gap:12px}
+#actions a{background:#e72f2b;padding:16px 18px;color:white;font-size:clamp(10px,1vw,15px);letter-spacing:.05em}
+#actions a+a{background:#061120dd;outline:1px solid #fff8;outline-offset:-1px}
+#actions a:hover{background:white;color:#03101e}
+@media(max-aspect-ratio:4/5){
+ .panel,#finish .panel{width:90%;top:auto;bottom:15%;transform:none}
+ .panel h2{font-size:min(10vw,5.5vh)}
+ .season svg{width:88%;right:6%;top:11%;height:33%}
+ #classes{background:linear-gradient(transparent 10%,#030e1a 52%),url(visor.webp) center 23%/cover}
+ .choices button,#opportunities div{font-size:min(4.8vw,2.5vh);padding:1.38vh 0}
+ .choices span{font-size:min(3vw,1.7vh)}
+ #actions{gap:7px;flex-direction:column;align-items:start}
+ #actions a{padding:12px 14px}
+ #classNote,.panel p{font-size:min(3.5vw,1.85vh)}
+
+ #count{white-space:nowrap;font-size:9px}
+}
+
+
+#finish{background:#020b1c}
+#sunset{position:absolute;object-position:50% 60%;transform-origin:60% 50%}
+#finish:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#020b1cef,transparent 78%);pointer-events:none}
+@media(max-aspect-ratio:4/5){
+ #sunset{object-position:60% center}
+ #finish:after{background:linear-gradient(transparent 30%,#02101fef 92%)}
+}
+
+#findClass {padding:14px 18px;background:white;color:#071423;letter-spacing:.06em}
+#findClass:hover {background:#dbeafe}
+body:has(#classQuiz[open]) {overflow:hidden}
+#classQuiz {width:min(470px,92vw);max-height:90dvh;padding:clamp(20px,4vw,32px);background:linear-gradient(135deg,#13263c,#050e1c);color:white;border:1px solid #ffffff40;border-top:4px solid #fa3935;overscroll-behavior:contain;font:500 15px/1.45 Arial,sans-serif}
+#classQuiz::backdrop {background:#000a;backdrop-filter:blur(6px)}
+#classQuiz form {position:absolute;right:8px;top:6px}
+#classQuiz form button {width:44px;padding:4px;font-size:26px}
+.quizKicker {font:bold 12px monospace;letter-spacing:2px;color:#ff8176}
+#classQuiz h2 {font:italic 1000 clamp(25px,5vw,34px)/1 Arial,sans-serif;text-transform:uppercase;letter-spacing:-1px;margin:20px 0}
+#ageChoices {display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+#ageChoices button,#matches button {background:#ffffff0e;border:1px solid #ffffff45;letter-spacing:0;font-weight:bold;text-transform:none}
+#ageChoices button {min-height:48px;padding:6px;font-size:14px}
+#ageChoices button[aria-pressed=true] {background:#c82525;border-color:#ff7369}
+#ageChoices button:hover,#matches button:hover {border-color:white}
+#matches:not(:empty) {margin-top:20px}
+#matches button {display:flex;align-items:center;gap:12px;width:100%;text-align:left;margin-top:8px;padding:0 12px 0 0}
+#matches img {width:22%;height:68px;object-fit:cover}
+#matches strong {display:block;font:12px/1.5 Arial;color:#cfdded}
+#matches b {margin-left:auto;font-size:20px}
+.quizNote {color:#bfcede;font-size:12px;margin:20px 0 0}
+.quizNote a {text-transform:none;letter-spacing:0;text-decoration:underline;padding:0}
+@media(max-height:480px){#finish .panel h2{font-size:7vh;margin:8px 0}#finish #actions{flex-direction:row;gap:6px}#finish #actions>*{padding:10px;font-size:10px}}
