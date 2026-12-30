@@ -28,6 +28,7 @@ function fileFor(index,frame){
 function warm(url){
  if(!cache.has(url)){
    const im=new Image()
+   im.decoding='async'
    im.src=url
    cache.set(url,im)
    if(cache.size>30)cache.delete(cache.keys().next().value)
@@ -42,7 +43,7 @@ for(const part of [truck,...truck.querySelectorAll('[id]')]){
  part.removeAttribute('id')
 }
 $('returnRig').appendChild(truck)
-let previous=.59,target='',direction=1
+let previous=.59,target='',direction=1,activeCut=-1,lastDisplayed=-1,targetFrame=0
 // Keep notes between chapter headlines and tied to the footage in either scroll direction.
 const raceNotes = [
   [.752, .817, 'In the paddock', 'Mini U10 and Mini 60 both use the Mini ROK engine.'],
@@ -80,18 +81,31 @@ function showRace(p,t,ease){
  const view=$('reel')
  if(url!==target){
    target=url
+   targetFrame=frame
+   if(activeCut!==k){activeCut=k;lastDisplayed=-1}
    const img=warm(url)
    const display=()=>{
-     if(target!==url)return
+     // While swiping, allow an intermediate frame that has finished decoding,
+     // but never let a late load reverse the action or replace a newer cut.
+     if(activeCut!==k)return
+     if(target!==url && (!touchScreen.matches ||
+       (lastDisplayed>=0 && (frame-lastDisplayed)*direction<=0) || (targetFrame-frame)*direction<0))return
+     lastDisplayed=frame
      view.src=url
      $('film').dataset.cut=name
    }
-   if(img.complete&&img.naturalWidth)display()
+   if(touchScreen.matches && img.decode) img.decode().then(display,()=>{if(img.naturalWidth)display()})
+   else if(img.complete&&img.naturalWidth)display()
    else img.onload=display
-   for(let j=1;j<=6;j++){
+   const ahead=touchScreen.matches ? 3 : 6
+   for(let j=1;j<=ahead;j++){
      const n=frame+j*direction
      if(n>=first&&n<=last&&first)warm(fileFor(k,n))
-     else if(cuts[k+direction])warm(fileFor(k+direction,cuts[k+direction][direction>0?2:3]))
+     else{
+       const next=cuts[k+direction]
+       if(next)warm(fileFor(k+direction,next[direction>0?2:3]))
+       break
+     }
    }
  }
  const close=ease(t(.884,.901)),open=ease(t(.906,.919))
